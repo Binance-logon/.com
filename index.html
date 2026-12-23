@@ -125,26 +125,27 @@
   </main>
 
   <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-database.js"></script>
 
-  <script>
-    // Firebase Configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyD_I1BH57G3Ac8I7PCdtLBBLrmCw4pyrwQ",
-      authDomain: "test-f0481.firebaseapp.com",
-      databaseURL: "https://test-f0481-default-rtdb.firebaseio.com",
-      projectId: "test-f0481",
-      storageBucket: "test-f0481.firebasestorage.app",
-      messagingSenderId: "323015407345",
-      appId: "1:323015407345:web:849407ea118899073d9b50",
-      measurementId: "G-SXGMYBNHVE"
-    };
+<script>
+  // Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyD_I1BH57G3Ac8I7PCdtLBBLrmCw4pyrwQ",
+    authDomain: "test-f0481.firebaseapp.com",
+    databaseURL: "https://test-f0481-default-rtdb.firebaseio.com",
+    projectId: "test-f0481",
+    storageBucket: "test-f0481.firebasestorage.app",
+    messagingSenderId: "323015407345",
+    appId: "1:323015407345:web:849407ea118899073d9b50",
+    measurementId: "G-SXGMYBNHVE"
+  };
 
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app); // ✅ Add this line
-    const analytics = getAnalytics(app);
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app); // ✅ Add this line
+  const analytics = getAnalytics(app);
+</script>
 
     document.getElementById('f').addEventListener('submit', function(e) {
       e.preventDefault();
