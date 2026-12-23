@@ -119,12 +119,11 @@
       <p>New to Binance? <a href="#">Create an account</a></p>
     </section>
   </main>
-  <script>
-    document.getElementById('f').addEventListener('submit', function (e) {
-      e.preventDefault();
-      // Replace this with your backend logic
-      document.getElementById('msg').textContent = 'Demo only: connect this form to your login server.';
-    });
-  </script>
+ <script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  window.location.href = 'dashboard.html';
+});
+</script>
 </body>
 </html>
