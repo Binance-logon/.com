@@ -128,19 +128,21 @@
   <script src="https://www.gstatic.com/firebasejs/9.21.0/firebase-database.js"></script>
 
   <script>
-    // Firebase Configuration (replace with your actual values)
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD_I1BH57G3Ac8I7PCdtLBBLrmCw4pyrwQ",
+  authDomain: "test-f0481.firebaseapp.com",
+  databaseURL: "https://test-f0481-default-rtdb.firebaseio.com",
+  projectId: "test-f0481",
+  storageBucket: "test-f0481.firebasestorage.app",
+  messagingSenderId: "323015407345",
+  appId: "1:323015407345:web:849407ea118899073d9b50",
+  measurementId: "G-SXGMYBNHVE"
+};
     };
 
     // Initialize Firebase
-    const app = firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+   const app = initializeApp(firebaseConfig);
+   const analytics = getAnalytics(app);
 
     document.getElementById('f').addEventListener('submit', function(e) {
       e.preventDefault();
